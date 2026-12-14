@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missione Compiti</title>
+<meta name="claude:search" content="Web app per bambini di quarta elementare che spiega gli argomenti del libro di scuola a tappe divertenti, con la voce di una mascotte gufo, e chiude ogni lezione con un quiz a stelline. Lezioni di Scienze: l'aria e l'atmosfera, con la griglia dei 100 quadretti, l'esperimento del bicchiere, l'ascensore tra le fasce e il palloncino della pressione. Simile a un quaderno interattivo o a un'app educativa.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.png">
+<meta name="theme-color" content="#2f8fe8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Compiti">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e6f4ff,#0c1a2b);--ink:light-dark(#152238,#eaf2ff);--soft:light-dark(#4b5d78,#a9bbd6);--card:light-dark(#ffffff,#15283f);--line:light-dark(#cfe3f5,#24405f);--sky:#2f8fe8;--sun:#ffc93c;--coral:#ff6b5a;--ok:#22a35a;--az:#3fae5a;--ox:#2f6fe0;--co:#e5483b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0 0 .4em}
+button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:10px 18px}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+b{color:var(--sky)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sky);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+.top h1{font-size:28px;margin:0;flex:1}
+.back{background:#ffffff33;color:#fff}
+.auto{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;line-height:1.1;cursor:pointer}
+.auto input{appearance:none;width:50px;height:30px;border-radius:15px;background:#ffffff55;position:relative;margin:0;cursor:pointer;flex:none}
+.auto input::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}
+.auto input:checked{background:var(--sun)}.auto input:checked::after{left:24px}
+.auto input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media(max-width:480px){.top h1{font-size:21px}}
+</style>
+<header class="top"><div class="wrap">
+  <button class="back" id="back" hidden>‹ Indietro</button>
+  <h1 id="ttl">Missione Compiti</h1>
+  <label class="auto" id="autoL" hidden><span>Voce<br>automatica</span><input type="checkbox" id="auto"></label>
+</div></header>
+
+<style>
+.hero{background:var(--sky);color:#fff;padding:8px 0 70px}
+.hero .wrap{display:flex;gap:18px;align-items:center}
+.hero h2{font-size:clamp(32px,7vw,48px)}
+.hero p{margin:0;font-size:18px;opacity:.95}
+.owl{width:130px;flex:none}
+.subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:-50px;padding-bottom:40px}
+.sub{background:var(--card);color:var(--ink);text-align:left;border-radius:22px;padding:16px;display:grid;gap:6px;box-shadow:0 6px 0 var(--line);min-height:150px}
+.sub .ic{width:52px;height:52px;border-radius:16px;color:#fff;font:800 30px/52px "Baloo 2",sans-serif;text-align:center}
+.sub strong{font:800 22px/1.1 "Baloo 2",sans-serif}
+.sub small{color:var(--soft);font-weight:700}
+.sub.off{opacity:.55}
+.stars{color:var(--sun);font-size:20px;letter-spacing:2px}
+.lessons{display:grid;gap:14px;padding:20px 0 40px}
+.lbtn{background:var(--card);color:var(--ink);text-align:left;border-radius:22px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:0 6px 0 var(--line)}
+.lbtn .n{width:52px;height:52px;border-radius:50%;background:var(--az);color:#fff;font:800 26px/52px "Baloo 2",sans-serif;text-align:center;flex:none}
+.lbtn div{flex:1}.lbtn strong{font:800 24px/1.1 "Baloo 2",sans-serif;display:block}.lbtn small{color:var(--soft);font-weight:700}
+</style>
+<section id="home">
+  <div class="hero"><div class="wrap">
+    <svg class="owl" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="70" rx="44" ry="46" fill="#8a5a3c"/><ellipse cx="60" cy="82" rx="28" ry="30" fill="#e9c9a1"/><path d="M22 34 30 14 44 30ZM98 34 90 14 76 30Z" fill="#8a5a3c"/><circle cx="43" cy="50" r="17" fill="#fff"/><circle cx="77" cy="50" r="17" fill="#fff"/><circle cx="45" cy="52" r="8" fill="#152238"/><circle cx="75" cy="52" r="8" fill="#152238"/><circle cx="48" cy="49" r="3" fill="#fff"/><circle cx="78" cy="49" r="3" fill="#fff"/><path d="M54 64h12l-6 9z" fill="#ffc93c"/><rect x="26" y="30" width="68" height="8" rx="4" fill="#152238"/><path d="M40 30 60 18 80 30Z" fill="#152238"/></svg>
+    <div><h2>Ciao campione!</h2><p>Sono Gufo Lino. Scegli la materia e partiamo con la missione di oggi.</p></div>
+  </div></div>
+  <div class="wrap"><div class="subs" id="subs"></div></div>
+</section>
+
+<section id="subject" hidden><div class="wrap"><div class="lessons" id="lessons"></div></div></section>
+
+<style>
+.lesson{padding:18px 0 40px}
+.bar{display:flex;gap:6px;margin:4px 0 14px}
+.bar i{flex:1;height:10px;border-radius:9px;background:var(--line)}
+.bar i.on{background:var(--sun)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;scroll-snap-align:start;background:var(--card);border-radius:26px;padding:22px;box-shadow:0 6px 0 var(--line)}
+.card h3{font-size:clamp(28px,6vw,38px);color:var(--sky)}
+.tag{display:inline-block;background:var(--sun);color:#152238;font-weight:800;border-radius:99px;padding:2px 12px;font-size:14px;margin-bottom:8px}
+.box{background:light-dark(#fff6d6,#2b2a17);border-radius:18px;padding:12px 16px;margin:14px 0}
+.vbar{display:flex;align-items:center;gap:10px;background:light-dark(#e6f1fb,#10304d);border-radius:18px;padding:8px 10px;margin:0 0 14px}
+.vbar .av{width:44px;height:44px;flex:none}
+.vbar div{flex:1;line-height:1.2}.vbar strong{display:block}.vbar small{color:var(--soft);font-weight:700;font-size:13px}
+.say-b{background:var(--sky);color:#fff;min-width:104px}
+.say-b.on{background:var(--coral)}
+.w.now{background:var(--sun);color:#152238;border-radius:5px;box-shadow:0 0 0 2px var(--sun)}
+.nav{display:flex;gap:12px;margin-top:16px}
+.nav button{flex:1}
+.prev{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.next{background:var(--sky);color:#fff;box-shadow:0 4px 0 #1d6fc0}
+.go{background:var(--coral);color:#fff;box-shadow:0 4px 0 #c94a3c}
+.stage{background:light-dark(#d7efff,#10304d);border-radius:20px;height:170px;position:relative;overflow:hidden;margin:12px 0}
+.seed{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #b9d6ee;animation:fly 2.4s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:360px;margin:12px auto}
+.grid i{aspect-ratio:1;border-radius:4px;transition:opacity .3s,transform .3s}
+.grid.f i:not(.hl){opacity:.15}
+.grid i.hl{transform:scale(1.08)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips button{color:#fff;min-height:44px;font-size:15px}
+.frac{text-align:center;font:800 22px "Baloo 2",sans-serif;min-height:34px}
+.states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;font-weight:800;font-size:15px}
+.states div{border-radius:14px;padding:10px 4px;background:var(--line)}
+.states .me{background:var(--sky);color:#fff}
+.exp svg{width:100%;max-width:320px;display:block;margin:0 auto}
+.glass{transition:transform 1.4s ease-in-out}
+.msg{text-align:center;font-weight:800;min-height:28px;color:var(--ok)}
+ol{padding-left:22px;margin:6px 0}
+.lift{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:stretch;margin-top:12px}
+.sky{display:flex;flex-direction:column-reverse;border-radius:20px;overflow:hidden;position:relative}
+.sky button{border-radius:0;color:#fff;min-height:62px;font-size:15px;text-align:left;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sky button.sel{box-shadow:inset 0 0 0 4px var(--sun)}
+.sky .earth{height:26px;background:#3fae5a;border-radius:50% 50% 0 0/100% 100% 0 0}
+.pin{width:30px;height:30px;flex:none}
+.info{background:light-dark(#f2f8ff,#10233a);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.info h4{font:800 26px/1.05 "Baloo 2",sans-serif;margin:0}
+.rec{align-self:flex-start;background:var(--coral);color:#fff;border-radius:99px;padding:2px 10px;font-weight:800;font-size:14px}
+.info p{margin:0}
+.updown{display:flex;gap:8px;margin-top:auto}
+.updown button{flex:1;background:var(--sky);color:#fff;padding:8px}
+@media(max-width:560px){.lift{grid-template-columns:minmax(0,1fr)}}
+.mnemo{display:flex;flex-wrap:wrap;gap:6px;font-weight:800}
+.mnemo span{background:var(--line);border-radius:10px;padding:4px 10px}
+.mnemo span::first-letter{color:var(--coral);font-size:1.2em}
+.press svg{width:100%;max-width:300px;display:block;margin:0 auto}
+.balloon{transition:r .35s cubic-bezier(.3,1.6,.6,1)}
+</style>
+<section id="lesson" class="lesson" hidden><div class="wrap">
+  <div class="bar" id="bar"></div>
+  <div class="track" id="track"></div>
+  <div class="nav"><button class="prev" id="prev">‹ Indietro</button><button class="next" id="next">Avanti ›</button></div>
+  <div class="nav"><button class="go" id="toQuiz" hidden>Torna al quiz</button></div>
+</div></section>
+
+<style>
+.quiz{padding:18px 0 40px}
+.qcard{background:var(--card);border-radius:26px;padding:22px;box-shadow:0 6px 0 var(--line)}
+.qn{color:var(--soft);font-weight:800}
+.qcard h3{font-size:clamp(24px,5vw,32px);margin:.3em 0 .8em}
+.opts{display:grid;gap:10px}
+.opts button{background:var(--bg);color:var(--ink);text-align:left;border:3px solid var(--line);font-size:17px}
+.opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.no{border-color:var(--coral);opacity:.6;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hint{background:light-dark(#ffe9e5,#3a1d19);border-radius:16px;padding:12px 16px;margin-top:14px}
+.hint button{margin-top:8px;background:var(--coral);color:#fff;min-height:44px}
+.yay{background:light-dark(#e2f7e9,#12331f);border-radius:16px;padding:12px 16px;margin-top:14px;font-weight:800}
+.end{text-align:center}
+.big{font-size:64px;color:var(--sun);letter-spacing:6px}
+.end .nav{flex-wrap:wrap}
+</style>
+<section id="quiz" class="quiz" hidden><div class="wrap">
+  <div class="bar" id="qbar"></div>
+  <div class="qcard" id="qcard"></div>
+</div></section>
+
+<template id="t-aria">
+    <article class="card">
+      <span class="tag">Tappa 1</span>
+      <h3>Il supereroe invisibile</h3>
+      <div class="say">
+      <p>L'aria è <b>trasparente</b> e <b>incolore</b>: non ha colore e ci si vede attraverso. Per questo i nostri occhi non la vedono... eppure è <b>dappertutto</b>! Intorno a noi, in camera tua, sotto il letto e perfino <b>dentro di noi</b>.</p>
+      <p>Come facciamo a sapere che c'è? La <b>sentiamo</b>: quando corri e ti arriva in faccia, quando fai volare un aquilone o quando soffi su un soffione.</p>
+      </div>
+      <div class="stage"><svg viewBox="0 0 100 100" style="position:absolute;left:20px;bottom:0;height:150px"><path d="M30 100 Q32 60 30 40" stroke="#3fae5a" stroke-width="3" fill="none"/><circle cx="30" cy="35" r="14" fill="#ffffffaa"/><circle cx="30" cy="35" r="4" fill="#c9a86a"/></svg></div>
+      <button class="go blow">Soffia sul soffione!</button>
+    </article>
+    <article class="card">
+      <span class="tag">Tappa 2</span>
+      <h3>Di cosa è fatta l'aria?</h3>
+      <div class="say">
+      <p>Ricordi i tre stati della materia? L'aria è materia allo stato <b>aeriforme</b>, come i gas.</p>
+      <div class="states"><div>Solido</div><div>Liquido</div><div class="me">Aeriforme</div></div>
+      <p>L'aria non è una cosa sola: è un <b>miscuglio di tanti gas</b> mescolati insieme, più un po' di <b>vapore acqueo</b>. È come un minestrone invisibile!</p>
+      <p>Nell'aria galleggia anche il <b>pulviscolo atmosferico</b>: tantissime particelle di polvere piccolissime. Le vedi quando un raggio di sole entra dalla finestra e brillano tanti puntini!</p>
+      </div>
+    </article>
+    <article class="card">
+      <span class="tag">Tappa 3</span>
+      <h3>La squadra dei 100</h3>
+      <div class="say">
+      <p>Immagina di dividere l'aria in <b>100 pezzetti</b>. Ogni quadretto è un pezzetto. Tocca i bottoni per scoprire chi c'è nella squadra!</p>
+      </div>
+      <div class="chips">
+        <button data-g="az" style="background:var(--az)">Azoto</button>
+        <button data-g="ox" style="background:var(--ox)">Ossigeno</button>
+        <button data-g="co" style="background:var(--co)">Anidride carbonica e altri gas</button>
+      </div>
+      <div class="grid"></div>
+      <div class="frac">Tocca un gas!</div>
+      <div class="box">I due gas più abbondanti sono <b>azoto</b> e <b>ossigeno</b>. L'anidride carbonica e gli altri gas sono pochissimi: solo 1 quadretto su 100!</div>
+    </article>
+    <article class="card">
+      <span class="tag">Tappa 4</span>
+      <h3>Aria per vivere</h3>
+      <div class="say">
+      <p>Senza aria non si vive! Dentro l'aria c'è l'<b>ossigeno</b>, che serve a <b>persone, animali e piante</b> per <b>respirare</b>.</p>
+      <p>L'ossigeno ha un lavoro importantissimo: aiuta il corpo a <b>trasformare il cibo in energia</b>. Il cibo è come la legna e l'ossigeno è quello che la fa "accendere". Con quell'energia cresci, corri, giochi e... fai i compiti!</p>
+      <p>Quando buttiamo fuori l'aria, eliminiamo <b>anidride carbonica</b> e <b>vapore acqueo</b>, che tornano nell'aria.</p>
+      </div>
+      <div class="box"><strong>Prova subito:</strong> alita su uno specchio o su un vetro freddo. Si appanna? Quello è il vapore acqueo che esce dalla tua bocca!</div>
+    </article>
+    <article class="card exp">
+      <span class="tag">Tappa 5</span>
+      <h3>Esperimento: l'aria occupa spazio</h3>
+      <div class="say">
+      <p><strong>Che cosa serve:</strong> un bicchiere di vetro, un foglio di carta, una bacinella piena d'acqua.</p>
+      <ol><li>Incastra il foglio accartocciato sul fondo del bicchiere.</li> <li>Immergi piano il bicchiere rovesciato nella bacinella, tenendolo dritto.</li> <li>Estrai il bicchiere e guarda il foglio.</li></ol>
+      </div>
+      <svg viewBox="0 0 300 220" aria-label="Bicchiere rovesciato nella bacinella">
+        <rect x="40" y="110" width="220" height="100" rx="6" fill="#2f8fe8" opacity=".35"/>
+        <path d="M36 100v114h228V100" fill="none" stroke="#ff6b5a" stroke-width="6"/>
+        <g class="glass">
+          <rect x="115" y="10" width="70" height="80" rx="6" fill="#ffffff55" stroke="#8fb8de" stroke-width="3"/>
+          <path d="M120 16h60v18c-8 6-14-4-22 2s-14-2-20 2-12-2-18 2z" fill="#3fae5a"/>
+          <rect class="wet" x="118" y="78" width="64" height="9" fill="#2f8fe8" opacity="0"/>
+        </g>
+      </svg>
+      <button class="go dip">Immergi il bicchiere</button>
+      <p class="msg"></p>
+      <div class="box concl" hidden><strong>Perché?</strong> Il bicchiere sembrava vuoto, ma era pieno d'<b>aria</b>! L'aria <b>occupa uno spazio</b> e non lascia entrare l'acqua: così il foglio resta asciutto. Provalo a casa con papà!</div>
+    </article>
+    <article class="card">
+      <span class="tag">Traguardo</span>
+      <h3>Pronto per la sfida?</h3>
+      <p>Hai finito tutte le tappe! Adesso Gufo Lino ti fa qualche domanda. Se sbagli niente paura: ti do un indizio e riprovi.</p>
+      <button class="go startQ" style="width:100%">Inizia il quiz</button>
+    </article>
+</template>
+
+<template id="t-atmo">
+    <article class="card">
+      <span class="tag">Tappa 1</span>
+      <h3>La coperta della Terra</h3>
+      <div class="say">
+      <p>La Terra è avvolta da una grande massa d'aria, come una coperta gigante: si chiama <b>atmosfera</b>.</p>
+      <p>L'atmosfera non è tutta uguale. È divisa in <b>fasce</b>, una sopra l'altra, come gli strati di una torta. Ogni fascia ha le sue <b>caratteristiche</b>: in una fa freddissimo, in un'altra caldissimo, in una nascono le nuvole...</p>
+      <p>Sei pronto? Saliamo con l'ascensore di Gufo Lino, dal suolo fino allo spazio!</p>
+      </div>
+    </article>
+    <article class="card">
+      <span class="tag">Tappa 2</span>
+      <h3>L'ascensore delle fasce</h3>
+      <div class="say"><p>Premi <b>Sali</b> o tocca una fascia per scoprire che cosa succede lassù.</p></div>
+      <div class="lift">
+        <div class="sky"></div>
+        <div class="info"></div>
+      </div>
+    </article>
+    <article class="card">
+      <span class="tag">Tappa 3</span>
+      <h3>Il trucco per ricordarle</h3>
+      <div class="say">
+      <p>Le fasce, dal basso verso l'alto, sono: <b>troposfera</b>, <b>stratosfera</b>, <b>mesosfera</b>, <b>termosfera</b> ed <b>esosfera</b>.</p>
+      <p>Per ricordare l'ordine, usa le iniziali: T, S, M, T, E. Diventano una frase buffa: <b>Tanti Saltimbanchi Mangiano Torte Enormi!</b></p>
+      </div>
+      <div class="mnemo"><span>Tanti</span><span>Saltimbanchi</span><span>Mangiano</span><span>Torte</span><span>Enormi</span></div>
+      <div class="box"><strong>I record da ricordare:</strong><br>la più vicina al suolo è la <b>troposfera</b>; la più fredda è la <b>mesosfera</b>; la più calda è la <b>termosfera</b>; la più esterna è l'<b>esosfera</b>.</div>
+    </article>
+    <article class="card press">
+      <span class="tag">Tappa 4</span>
+      <h3>L'aria pesa!</h3>
+      <div class="say">
+      <p>Sembra impossibile, ma tutta l'aria che circonda la Terra ha un <b>peso</b>. Preme su ogni punto del tuo corpo e su tutta la superficie della Terra. Questa spinta si chiama <b>pressione atmosferica</b>.</p>
+      <p>Perché non la sentiamo? Perché l'aria ci preme addosso <b>di continuo</b> e <b>in tutte le direzioni</b>: da sopra, da sotto, dai lati. Siamo abituati!</p>
+      <p>Te ne accorgi quando gonfi un palloncino: devi soffiare forte per <b>vincere la pressione dell'aria</b> che lo spinge da fuori, tutto intorno.</p>
+      </div>
+      <svg viewBox="0 0 300 220" aria-label="Palloncino schiacciato dall'aria tutto intorno">
+        <g stroke="#2f8fe8" stroke-width="5" stroke-linecap="round" fill="none" class="arrows">
+          <path d="M150 8v26m-8-10 8 10 8-10"/><path d="M150 212v-26m-8 10 8-10 8 10"/><path d="M18 110h26m-10-8 10 8-10 8"/><path d="M282 110h-26m10-8-10 8 10 8"/>
+          <path d="M55 20l18 18m-13 0h13V25"/><path d="M245 20l-18 18m13 0h-13V25"/><path d="M55 200l18-18m-13 0h13v13"/><path d="M245 200l-18-18m13 0h-13v13"/>
+        </g>
+        <circle class="balloon" cx="150" cy="110" r="22" fill="#ff6b5a"/>
+        <path d="M144 132h12l-6 10z" fill="#c94a3c"/>
+      </svg>
+      <button class="go puff">Soffia nel palloncino</button>
+      <p class="msg pmsg"></p>
+    </article>
+    <article class="card">
+      <span class="tag">Traguardo</span>
+      <h3>Pronto per la sfida?</h3>
+      <p>Hai visitato tutte le fasce dell'atmosfera! Adesso Gufo Lino ti fa qualche domanda. Se sbagli niente paura: ti do un indizio e riprovi.</p>
+      <button class="go startQ" style="width:100%">Inizia il quiz</button>
+    </article>
+</template>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const OWL='<svg class="av" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#8a5a3c"/><circle cx="42" cy="52" r="17" fill="#fff"/><circle cx="78" cy="52" r="17" fill="#fff"/><circle cx="44" cy="54" r="8" fill="#152238"/><circle cx="76" cy="54" r="8" fill="#152238"/><path d="M53 68h14l-7 10z" fill="#ffc93c"/></svg>';
+
+/* ---------- lezioni ---------- */
+const LESSONS={
+ aria:{t:"L'aria",p:"Libro pag. 32",tpl:"t-aria",setup:setupAria,Q:[
+  ["Com'è l'aria?",["Azzurra","Trasparente e incolore","Bianca come il latte","Grigia"],1,1,"Pensa: se avesse un colore, riusciresti a vederla?"],
+  ["Vero o falso? In una stanza chiusa non c'è aria, perché non la vediamo.",["Vero","Falso"],1,1,"Ricordi dove si trova l'aria? Gufo Lino ha detto che è... dappertutto?"],
+  ["L'aria è materia allo stato...",["Solido","Liquido","Aeriforme"],2,2,"È lo stesso stato dei gas. Rivedi i tre quadratini della tappa 2."],
+  ["Quale gas c'è in quantità maggiore nell'aria?",["Ossigeno","Azoto","Anidride carbonica","Vapore acqueo"],1,3,"Guarda la squadra dei 100: di che colore sono quasi tutti i quadretti?"],
+  ["Su 100 parti d'aria, quante sono di ossigeno?",["78","21","1","100"],1,3,"Tocca il bottone blu nella tappa 3 e conta!"],
+  ["Che cos'è il pulviscolo atmosferico?",["Un tipo di nuvola","Piccolissime particelle di polvere nell'aria","Un gas che respiriamo","Pioggia piccolissima"],1,2,"Pensa al raggio di sole che entra dalla finestra..."],
+  ["A che cosa serve l'ossigeno ai viventi?",["A trasformare il cibo in energia","A colorare il cielo","A rendere l'acqua salata","A far cadere le foglie"],0,4,"Ricordi la legna e il fuoco della tappa 4?"],
+  ["Quando buttiamo fuori l'aria, che cosa eliminiamo?",["Ossigeno e azoto","Anidride carbonica e vapore acqueo","Solo polvere","Niente"],1,4,"Pensa allo specchio che si appanna quando ci aliti sopra."],
+  ["Vero o falso? Anche le piante hanno bisogno di ossigeno per respirare.",["Vero","Falso"],0,4,"Rileggi chi usa l'ossigeno: persone, animali e...?"],
+  ["Nell'esperimento, perché il foglio resta asciutto?",["Perché la carta non si bagna mai","Perché l'aria nel bicchiere occupa spazio e non fa entrare l'acqua","Perché l'acqua era poca","Perché il bicchiere è magico"],1,5,"Il bicchiere sembrava vuoto... ma era davvero vuoto?"]
+ ]},
+ atmo:{t:"L'atmosfera",p:"Libro pag. 33",tpl:"t-atmo",setup:setupAtmo,Q:[
+  ["Come si chiama la grande massa d'aria che avvolge la Terra?",["Atmosfera","Pulviscolo","Ozono","Aurora"],0,1,"È la coperta della Terra: rileggi la tappa 1."],
+  ["Completa: la ... è la fascia più vicina al suolo.",["Stratosfera","Esosfera","Troposfera","Mesosfera"],2,2,"Nell'ascensore è il piano terra, proprio sopra la Terra."],
+  ["Completa: la ... è ricca di ozono.",["Troposfera","Stratosfera","Termosfera","Esosfera"],1,2,"È la seconda fascia, quella con lo scudo."],
+  ["Completa: la ... è la fascia più calda.",["Mesosfera","Troposfera","Termosfera","Stratosfera"],2,2,"Termo... come il termosifone! Lì si superano i 1000 gradi."],
+  ["Qual è la fascia più fredda?",["Mesosfera","Termosfera","Esosfera","Stratosfera"],0,2,"È la fascia delle stelle cadenti."],
+  ["In quale fascia si formano le nuvole, la pioggia e la neve?",["Esosfera","Troposfera","Mesosfera","Termosfera"],1,2,"Le nuvole le vediamo vicino a noi: guarda la fascia più bassa."],
+  ["Che cosa sono le stelle cadenti?",["Stelle vere che cadono sulla Terra","Meteoriti che bruciano nella mesosfera","Aerei con le luci accese","Fulmini lontani"],1,2,"Sali nell'ascensore fino alla mesosfera e leggi."],
+  ["A che cosa serve l'ozono?",["A far piovere","A fare da scudo contro i raggi ultravioletti del Sole","A respirare","A creare le aurore"],1,2,"Nella stratosfera l'ozono fa da... scudo!"],
+  ["Nella troposfera, salendo verso l'alto, la temperatura...",["Aumenta","Diminuisce","Resta uguale"],1,2,"Pensa alla cima delle montagne: c'è la neve anche d'estate!"],
+  ["Qual è l'ordine giusto delle fasce, dal basso verso l'alto?",["Troposfera, stratosfera, mesosfera, termosfera, esosfera","Esosfera, termosfera, mesosfera, stratosfera, troposfera","Stratosfera, troposfera, termosfera, mesosfera, esosfera"],0,3,"Ricorda la frase: Tanti Saltimbanchi Mangiano Torte Enormi."],
+  ["Che cos'è la pressione atmosferica?",["Il vento che soffia forte","La spinta del peso dell'aria sulla superficie e sul nostro corpo","Il caldo del Sole","La pioggia che cade"],1,4,"L'aria ha un peso e preme... rileggi la tappa 4."],
+  ["Perché non ci accorgiamo della pressione atmosferica?",["Perché l'aria non pesa niente","Perché preme di continuo e in tutte le direzioni","Perché c'è solo di notte","Perché è solo in montagna"],1,4,"Da dove spinge l'aria? Da sopra, da sotto, dai lati..."]
+ ]}
+};
+const SUBS=[["Italiano","#e5483b","I",[]],["Matematica","#2f6fe0","M",[]],["Storia","#b5651d","S",[]],["Geografia","#1f9d8a","G",[]],["Scienze","#3fae5a","S",["aria","atmo"]],["Inglese","#7a4fd6","E",[]],["Tecnologia","#5b6b7d","T",[]],["Arte","#ff8a3d","A",[]]];
+
+function getStars(id){try{const o=localStorage.getItem("aria-stelle");if(o&&!localStorage.getItem("stelle-aria")){localStorage.setItem("stelle-aria",o)}return +localStorage.getItem("stelle-"+id)||0}catch(e){return 0}}
+function setStars(id,s){try{localStorage.setItem("stelle-"+id,s)}catch(e){}}
+const st=n=>"★".repeat(n)+"☆".repeat(3-n);
+
+let curSub=null,curL=null,view="home";
+function drawHome(){
+  $("#subs").innerHTML=SUBS.map(([n,c,l,ls],i)=>ls.length
+   ?`<button class="sub" data-s="${i}"><span class="ic" style="background:${c}">${l}</span><strong>${n}</strong><small>${ls.length} ${ls.length===1?"lezione":"lezioni"}</small><span class="stars">${"★".repeat(ls.reduce((a,id)=>a+getStars(id),0))||"Inizia!"}</span></button>`
+   :`<button class="sub off" disabled><span class="ic" style="background:${c}">${l}</span><strong>${n}</strong><small>Lezioni in arrivo</small></button>`).join("");
+  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>openSub(+b.dataset.s));
+}
+function openSub(i){
+  curSub=i;const[n,c,,ls]=SUBS[i];
+  $("#lessons").innerHTML=ls.map((id,k)=>`<button class="lbtn" data-l="${id}"><span class="n" style="background:${c}">${k+1}</span><div><strong>${LESSONS[id].t}</strong><small>${LESSONS[id].p}</small></div><span class="stars">${st(getStars(id))}</span></button>`).join("");
+  document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>openLesson(b.dataset.l));
+  show("subject");
+}
+function show(v){
+  view=v;
+  for(const id of ["home","subject","lesson","quiz"])$("#"+id).hidden=id!==v;
+  $("#back").hidden=v==="home";
+  const L=curL&&LESSONS[curL];
+  $("#ttl").textContent=v==="home"?"Missione Compiti":v==="subject"?SUBS[curSub][0]:v==="lesson"?L.t:"Quiz · "+L.t;
+  scrollTo(0,0);
+  if(v==="home")drawHome();
+  stop();
+  $("#autoL").hidden=v==="home"||v==="subject"||!canSpeak;
+  if(v==="lesson")setTimeout(autoSay,400);
+}
+$("#back").onclick=()=>{if(view==="lesson"||view==="quiz"){$("#toQuiz").hidden=true;openSub(curSub)}else show("home")};
+
+/* ---------- voce ---------- */
+const canSpeak="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+const PREF=["emma","federica","alice","paola","luca","google italiano"];
+let voice=null,tok=0,act=null;
+function vScore(v){const n=v.name.toLowerCase();const i=PREF.findIndex(p=>n.includes(p));return (i<0?0:(PREF.length-i)*10)+(/premium|enhanced|migliorat/.test(n)?5:0)}
+function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^it/i.test(v.lang));if(!vs.length)return;vs.sort((a,b)=>vScore(b)-vScore(a));voice=vs[0];document.querySelectorAll(".vname").forEach(e=>e.textContent="Voce: "+voice.name.replace(/\s*\(.*\)/,""))}catch(e){}}
+function clearAct(){if(!act)return;if(act.btn){act.btn.classList.remove("on");act.btn.textContent="Ascolta"}document.querySelectorAll(".w.now").forEach(w=>w.classList.remove("now"));act=null}
+function stop(){tok++;try{speechSynthesis.cancel()}catch(e){}clearAct()}
+function speak(text,map,btn){
+  stop();if(!canSpeak)return;
+  const my=++tok;
+  try{
+    const u=new SpeechSynthesisUtterance(text);u.lang="it-IT";if(voice)u.voice=voice;u.rate=.95;
+    act={btn,map};if(btn){btn.classList.add("on");btn.textContent="Stop"}
+    u.onboundary=e=>{if(my!==tok||!map)return;let w=null;for(const p of map){if(p.s<=e.charIndex)w=p.el;else break}document.querySelectorAll(".w.now").forEach(x=>x.classList.remove("now"));if(w)w.classList.add("now")};
+    u.onend=u.onerror=()=>{if(my===tok)clearAct()};
+    speechSynthesis.speak(u);
+  }catch(e){clearAct()}
+}
+function wrapWords(root){
+  const nodes=[],parts=[];let text="";
+  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(tw.nextNode())nodes.push(tw.currentNode);
+  for(const n of nodes){
+    if(!n.nodeValue.trim())continue;
+    const f=document.createDocumentFragment();
+    n.nodeValue.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);text+=" ";return}const s=document.createElement("span");s.className="w";s.textContent=t;parts.push({s:text.length,el:s});text+=t;f.append(s)});
+    text+=" ";n.replaceWith(f);
+  }
+  return{text,parts};
+}
+function vbar(sub){return `${OWL}<div><strong>Ascolta Gufo Lino</strong><small class="vname">${sub}</small></div><button class="say-b">Ascolta</button>`}
+let auto=false;try{auto=localStorage.getItem("voce-auto")==="1"}catch(e){}
+$("#auto").checked=auto;
+$("#auto").onchange=()=>{auto=$("#auto").checked;try{localStorage.setItem("voce-auto",auto?"1":"0")}catch(e){}if(auto)autoSay();else stop()};
+let cards=[],cardVoice=[],cur=0,qSay=null;
+function autoSay(){if(!auto)return;if(view==="lesson"&&cardVoice[cur])cardVoice[cur]();else if(view==="quiz"&&qSay)qSay()}
+if(canSpeak){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+
+/* ---------- lezione ---------- */
+function openLesson(id){
+  curL=id;const L=LESSONS[id];
+  const tr=$("#track");tr.innerHTML="";tr.append($("#"+L.tpl).content.cloneNode(true));
+  cards=[...tr.querySelectorAll(".card")];
+  $("#bar").innerHTML=cards.map(()=>"<i></i>").join("");
+  cardVoice=cards.map(c=>{
+    const say=c.querySelector(".say");if(!say||!canSpeak)return null;
+    const title=c.querySelector("h3").textContent;
+    const {text,parts}=wrapWords(say);
+    const bar=document.createElement("div");bar.className="vbar";bar.innerHTML=vbar("Legge la tappa ad alta voce");
+    c.querySelector("h3").after(bar);
+    const btn=bar.querySelector("button");const full=title+". "+text;const off=title.length+2;
+    const map=parts.map(p=>({s:p.s+off,el:p.el}));
+    const go=()=>speak(full,map,btn);
+    btn.onclick=()=>act&&act.btn===btn?stop():go();
+    return go;
+  });
+  pickVoice();
+  L.setup(tr);
+  tr.querySelector(".startQ").onclick=startQuiz;
+  cur=0;show("lesson");tr.scrollLeft=0;mark();
+}
+function mark(){[...$("#bar").children].forEach((b,i)=>b.classList.toggle("on",i<=cur));$("#prev").disabled=cur===0;$("#next").hidden=cur===cards.length-1;}
+function goTo(i){cur=Math.max(0,Math.min(cards.length-1,i));$("#track").scrollTo({left:cards[cur].offsetLeft-$("#track").offsetLeft,behavior:"smooth"});mark();}
+$("#track").addEventListener("scroll",()=>{const i=Math.round($("#track").scrollLeft/$("#track").clientWidth);if(i!==cur){cur=i;mark();stop();clearTimeout(window.__as);window.__as=setTimeout(autoSay,500)}});
+$("#prev").onclick=()=>goTo(cur-1);$("#next").onclick=()=>goTo(cur+1);
+addEventListener("keydown",e=>{if(view!=="lesson")return;if(e.key==="ArrowRight")goTo(cur+1);if(e.key==="ArrowLeft")goTo(cur-1)});
+
+function setupAria(r){
+  r.querySelector(".blow").onclick=()=>{const s=r.querySelector(".stage");for(let i=0;i<14;i++){const d=document.createElement("i");d.className="seed";d.style.left=(40+Math.random()*20)+"px";d.style.top=(50+Math.random()*30)+"px";d.style.setProperty("--x",(150+Math.random()*250)+"px");d.style.setProperty("--y",(-60+Math.random()*80)+"px");d.style.animationDelay=(i*0.05)+"s";s.appendChild(d);setTimeout(()=>d.remove(),3000)}};
+  const G={az:[0,78,"78 quadretti su 100 sono di azoto: 78/100. È il più numeroso!"],ox:[78,99,"21 quadretti su 100 sono di ossigeno: 21/100. È quello che respiriamo!"],co:[99,100,"Solo 1 quadretto su 100: 1/100. Piccolissimo!"]};
+  const grid=r.querySelector(".grid");
+  grid.innerHTML=Array.from({length:100},(_,i)=>`<i style="background:var(--${i<78?"az":i<99?"ox":"co"})"></i>`).join("");
+  r.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const[a,z,t]=G[b.dataset.g];grid.classList.add("f");[...grid.children].forEach((c,i)=>c.classList.toggle("hl",i>=a&&i<z));r.querySelector(".frac").textContent=t});
+  let down=false;const dip=r.querySelector(".dip"),msg=r.querySelector(".exp .msg");
+  dip.onclick=()=>{
+    down=!down;r.querySelector(".glass").style.transform=down?"translateY(105px)":"translateY(0)";
+    r.querySelector(".wet").setAttribute("opacity",down?".9":"0");
+    dip.textContent=down?"Estrai il bicchiere":"Immergi di nuovo";
+    msg.textContent=down?"L'acqua entra solo un pochino...":"";
+    if(!down)setTimeout(()=>{msg.textContent="Il foglio è rimasto asciutto!";r.querySelector(".concl").hidden=false},1400);
+  };
+}
+
+const LAYERS=[
+ ["Troposfera","#8fd0ff","#152238","La più vicina al suolo","È la fascia dove viviamo noi. Qui si formano le nuvole, i venti, la pioggia, la neve e la grandine. Più si sale, più la temperatura diminuisce: per questo in cima alle montagne fa freddo!"],
+ ["Stratosfera","#4ea6ee","#fff","Lo scudo della Terra","È ricca di ozono, un gas che fa da scudo: protegge la Terra dai raggi ultravioletti del Sole, che sono dannosi per gli esseri viventi. Come una crema solare gigante!"],
+ ["Mesosfera","#2f78cf","#fff","La più fredda","Qui arrivano i meteoriti dallo spazio. Bruciando, si illuminano: sono le stelle cadenti! È la fascia più fredda di tutte."],
+ ["Termosfera","#2457a8","#fff","La più calda","Qui si formano le aurore polari, luci colorate che danzano nel cielo. È la fascia più calda: la temperatura supera i 1000 gradi!"],
+ ["Esosfera","#17336b","#fff","La più lontana","È la fascia più esterna, la più lontana dal suolo. Dopo di lei comincia lo spazio!"]
+];
+function setupAtmo(r){
+  const sky=r.querySelector(".sky"),info=r.querySelector(".info");let lv=0;
+  sky.innerHTML='<div class="earth" aria-hidden="true"></div>'+LAYERS.map(([n,bg,fg],i)=>`<button data-lv="${i}" style="background:${bg};color:${fg}">${n}<svg class="pin" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#ffc93c"/><circle cx="11" cy="13" r="3" fill="#152238"/><circle cx="19" cy="13" r="3" fill="#152238"/><path d="M12 19h6l-3 4z" fill="#ff6b5a"/></svg></button>`).join("");
+  function set(i,say){
+    lv=Math.max(0,Math.min(4,i));const[n,,,rec,txt]=LAYERS[lv];
+    sky.querySelectorAll("[data-lv]").forEach(b=>{const on=+b.dataset.lv===lv;b.classList.toggle("sel",on);b.querySelector(".pin").style.visibility=on?"visible":"hidden"});
+    info.innerHTML=`<span class="rec"></span><h4></h4><p></p><div class="updown"><button class="dn">Scendi</button><button class="up">Sali</button></div>`;
+    info.querySelector(".rec").textContent=rec;info.querySelector("h4").textContent=n;info.querySelector("p").textContent=txt;
+    info.querySelector(".up").disabled=lv===4;info.querySelector(".dn").disabled=lv===0;
+    info.querySelector(".up").onclick=()=>set(lv+1,true);info.querySelector(".dn").onclick=()=>set(lv-1,true);
+    if(say&&auto)speak(`${n}. ${rec}. ${txt}`);
+  }
+  sky.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>set(+b.dataset.lv,true));
+  set(0,false);
+  const bal=r.querySelector(".balloon"),pm=r.querySelector(".pmsg");let p=0;
+  r.querySelector(".puff").onclick=()=>{
+    p++;
+    if(p>6){p=0;bal.setAttribute("r",22);pm.textContent="Sgonfiato! Riprova.";return}
+    bal.setAttribute("r",22+p*10);
+    pm.textContent=p<6?"Soffia ancora! L'aria fuori spinge forte...":"Ce l'hai fatta! Hai vinto la pressione dell'aria!";
+  };
+}
+
+/* ---------- quiz ---------- */
+const PRAISE=["Grande!","Esatto, bravissimo!","Perfetto!","Sei un vero scienziato!","Giusto!"];
+let qi=0,score=0,miss=false;
+function Qs(){return LESSONS[curL].Q}
+function startQuiz(){qi=0;score=0;show("quiz");$("#qbar").innerHTML=Qs().map(()=>"<i></i>").join("");drawQ()}
+function drawQ(){
+  miss=false;const Q=Qs();
+  [...$("#qbar").children].forEach((b,i)=>b.classList.toggle("on",i<qi));
+  const[q,o]=Q[qi];
+  $("#qcard").innerHTML=`${canSpeak?`<div class="vbar">${vbar("Legge domanda e risposte")}</div>`:""}<div class="qn">Domanda ${qi+1} di ${Q.length}</div><h3></h3><div class="opts">${o.map((_,i)=>`<button data-i="${i}"></button>`).join("")}</div><div id="fb"></div>`;
+  $("#qcard h3").textContent=q;
+  $("#qcard").querySelectorAll(".opts button").forEach((b,i)=>{b.textContent=o[i];b.onclick=()=>answer(b,i)});
+  pickVoice();
+  const btn=$("#qcard .say-b");
+  qSay=()=>speak(`Domanda ${qi+1}. ${q.replace("...","…, ,")} Le risposte sono: ${o.join("; ")}.`,null,btn);
+  if(btn)btn.onclick=()=>act&&act.btn===btn?stop():qSay();
+  if(auto)setTimeout(qSay,300);
+}
+function answer(b,i){
+  const Q=Qs();const[, ,ok,step,hint]=Q[qi];
+  if(i===ok){
+    if(!miss)score++;
+    $("#qcard").querySelectorAll(".opts button").forEach(x=>x.disabled=true);
+    b.classList.add("ok");
+    const pr=PRAISE[Math.floor(Math.random()*PRAISE.length)];
+    if(auto)speak(pr);
+    $("#fb").innerHTML=`<div class="yay">${pr}</div><div class="nav"><button class="next" id="nq">${qi<Q.length-1?"Prossima domanda ›":"Vedi il risultato"}</button></div>`;
+    $("#nq").onclick=()=>{qi++;qi<Q.length?drawQ():finish()};
+  }else{
+    miss=true;b.classList.add("no");b.disabled=true;
+    $("#fb").innerHTML=`<div class="hint"><strong>Indizio:</strong> <span id="ht"></span><br><button id="rv">Rivedi la tappa ${step}</button></div>`;
+    $("#ht").textContent=hint;
+    if(auto)speak("Non è quella giusta. Indizio: "+hint);
+    $("#rv").onclick=()=>{show("lesson");$("#toQuiz").hidden=false;setTimeout(()=>goTo(step-1),50)};
+  }
+}
+$("#toQuiz").onclick=()=>{$("#toQuiz").hidden=true;show("quiz");if(auto)setTimeout(qSay,300)};
+function finish(){
+  const n=Qs().length,s=score>=n*.9?3:score>=n*.7?2:1;
+  if(s>getStars(curL))setStars(curL,s);
+  [...$("#qbar").children].forEach(b=>b.classList.add("on"));
+  const msg=s===3?`Fantastico! Sei un esperto: ${LESSONS[curL].t.toLowerCase()} non ha segreti per te!`:s===2?"Molto bene! Ancora un piccolo ripasso e arrivi a 3 stelle.":"Buon inizio! Rivediamo le tappe e riprova, ce la fai!";
+  $("#qcard").innerHTML=`<div class="end"><div class="big">${st(s)}</div><h3></h3><p>Hai risposto giusto al primo colpo a <strong>${score} domande su ${n}</strong>.</p><div class="nav"><button class="go" id="again">Rifai il quiz</button><button class="next" id="rep">Ripassa la lezione</button><button class="prev" id="hm">Torna alle lezioni</button></div></div>`;
+  $("#qcard h3").textContent=msg;
+  if(auto)speak(`Hai preso ${s} ${s===1?"stella":"stelle"}! ${msg}`);
+  $("#again").onclick=startQuiz;$("#rep").onclick=()=>{show("lesson");goTo(0)};$("#hm").onclick=()=>openSub(curSub);
+}
+drawHome();
+if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hostname.endsWith("github.io")){try{navigator.serviceWorker.register("sw.js")}catch(e){}}
+}
+</script>
+</body>
+</html>
