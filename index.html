@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Missione Compiti</title>
-<meta name="claude:search" content="Web app per bambini di quarta elementare che spiega gli argomenti del libro di scuola a tappe divertenti, con la voce di una mascotte gufo, e chiude ogni lezione con un quiz a stelline. Lezioni di Scienze sull'aria e l'atmosfera e di Geografia sul clima, con la griglia dei 100 quadretti, l'esperimento del bicchiere, l'ascensore tra le fasce e il palloncino della pressione. Simile a un quaderno interattivo o a un'app educativa.">
+<meta name="claude:search" content="Web app per bambini di quarta elementare che spiega gli argomenti del libro di scuola a tappe divertenti, con la voce di una mascotte gufo, e chiude ogni lezione con un quiz a stelline. Lezioni di Scienze sull'aria, l'atmosfera e il vento e di Geografia sul clima, con la griglia dei 100 quadretti, l'esperimento del bicchiere, l'ascensore tra le fasce e il palloncino della pressione. Simile a un quaderno interattivo o a un'app educativa.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="favicon.png">
@@ -147,6 +147,23 @@ ol{padding-left:22px;margin:6px 0}
 .sort .it small{display:block;margin-top:6px;font-weight:700}
 .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 .vs div{border-radius:16px;padding:12px;color:#fff}.vs h4{margin:0 0 4px;font:800 24px/1 "Baloo 2",sans-serif}
+.pbox{position:relative;height:180px;border-radius:20px;overflow:hidden;margin:12px 0;transition:background .8s}
+.pbox.hot{background:light-dark(#ffe3d6,#3a2219)}.pbox.cold{background:light-dark(#dcecff,#10304d)}
+.pbox i{position:absolute;width:14px;height:14px;border-radius:50%;transition:left 1s,top 1s,background .8s;margin:-7px 0 0 -7px}
+.pbox.hot i{background:#e5483b;animation:jig 1.2s ease-in-out infinite alternate}.pbox.cold i{background:#2f6fe0}
+@keyframes jig{to{transform:translate(4px,-5px)}}
+.pbox b{position:absolute;left:12px;bottom:10px;background:var(--card);border-radius:10px;padding:2px 10px;font-size:15px}
+.tog{display:flex;gap:8px}.tog button{flex:1;color:#fff}
+.alt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin:12px 0}
+.alt .col{display:flex;flex-direction:column-reverse;align-items:center;gap:4px}
+.alt .col i{width:70%;height:18px;border-radius:6px;background:#8fd0ff}
+.alt .col.sel i{background:var(--sky)}
+.alt .ground{width:100%;border-radius:10px 10px 4px 4px;background:#8a6a4a}
+.alt button{width:100%;background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line);min-height:44px;font-size:15px}
+.alt .col.sel button{background:var(--sky);color:#fff}
+.cyc svg{width:100%;max-width:340px;display:block;margin:0 auto}
+.cyc .dot{transition:transform 1.2s ease-in-out;transform-box:view-box;transform-origin:150px 115px}
+.cyc .cap{background:var(--bg);border-radius:16px;padding:12px 14px;font-weight:700;min-height:80px}
 .press svg{width:100%;max-width:300px;display:block;margin:0 auto}
 .balloon{transition:r .35s cubic-bezier(.3,1.6,.6,1)}
 </style>
@@ -360,6 +377,59 @@ ol{padding-left:22px;margin:6px 0}
     </article>
 </template>
 
+<template id="t-muove">
+    <article class="card">
+      <span class="tag">Tappa 1</span>
+      <h3>Aria calda, aria fredda</h3>
+      <div class="say">
+      <p>La pressione dell'aria non è sempre uguale: cambia di continuo! Il primo motivo è la <b>temperatura</b>.</p>
+      <p>Quando il Sole <b>scalda</b> l'aria, le sue particelle si allargano: l'aria diventa meno densa e <b>più leggera</b>, e <b>sale</b> verso l'alto. Dove c'è aria calda c'è <b>bassa pressione</b>.</p>
+      <p>Quando l'aria si <b>raffredda</b>, le particelle si stringono: diventa più densa e <b>più pesante</b>, e <b>scende</b> verso il basso. Dove c'è aria fredda c'è <b>alta pressione</b>.</p>
+      </div>
+      <div class="pbox cold"></div>
+      <div class="tog"><button class="hotB" style="background:#e5483b">Scalda l'aria</button><button class="coldB" style="background:#2f6fe0">Raffredda l'aria</button></div>
+    </article>
+    <article class="card">
+      <span class="tag">Tappa 2</span>
+      <h3>Più in alto, meno aria</h3>
+      <div class="say">
+      <p>Il secondo motivo è l'<b>altitudine</b>, cioè quanto siamo in alto. Più saliamo, <b>meno aria</b> c'è sopra di noi a premere: per questo in montagna la pressione è <b>minore</b>.</p>
+      <p>Il terzo motivo è l'<b>umidità</b>: l'aria umida, piena di vapore acqueo, è <b>più leggera</b> di quella secca e sale verso l'alto.</p>
+      <p>Tocca i bottoni: quanti blocchi d'aria ti stanno sopra la testa?</p>
+      </div>
+      <div class="alt"></div>
+      <p class="msg altmsg" style="color:var(--sky)"></p>
+    </article>
+    <article class="card cyc">
+      <span class="tag">Tappa 3</span>
+      <h3>Come nasce il vento</h3>
+      <div class="say">
+      <p>L'aria calda va <b>in alto</b> e l'aria fredda va <b>in basso</b>. Questi spostamenti si chiamano <b>moti convettivi</b>, e sono collegati tra loro come una giostra che gira!</p>
+      <p>Quando l'aria si muove di lato, vicino al suolo, nasce il <b>vento</b>. I venti sono <b>spostamenti orizzontali</b> di grandi masse d'aria. Premi il bottone e fai girare la giostra!</p>
+      </div>
+      <svg viewBox="0 0 300 240" aria-label="Il giro dell'aria che forma il vento">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+        <circle cx="268" cy="30" r="16" fill="#ffc93c"/>
+        <rect x="0" y="216" width="300" height="24" fill="#8a6a4a"/>
+        <path d="M230 115A80 80 0 0 0 150 35" stroke="#e5483b" stroke-width="10" fill="none" marker-end="url(#ah)"/>
+        <path d="M150 35A80 80 0 0 0 70 115" stroke="#4ea6ee" stroke-width="10" fill="none" marker-end="url(#ah)"/>
+        <path d="M70 115A80 80 0 0 0 150 195" stroke="#2457a8" stroke-width="10" fill="none" marker-end="url(#ah)"/>
+        <path d="M150 195A80 80 0 0 0 230 115" stroke="#ffc93c" stroke-width="10" fill="none" marker-end="url(#ah)"/>
+        <text x="150" y="20" text-anchor="middle" font-weight="800" font-size="14" fill="#3fae5a">vento</text>
+        <text x="150" y="234" text-anchor="middle" font-weight="800" font-size="14" fill="#fff">vento</text>
+        <g class="dot"><circle cx="230" cy="115" r="14" fill="#e5483b" stroke="#fff" stroke-width="4"/></g>
+      </svg>
+      <div class="cap"></div>
+      <button class="go spin" style="width:100%;margin-top:10px">Fai girare l'aria</button>
+    </article>
+    <article class="card">
+      <span class="tag">Traguardo</span>
+      <h3>Pronto per la sfida?</h3>
+      <p>Adesso sai perché soffia il vento! Gufo Lino ti fa qualche domanda. Se sbagli niente paura: ti do un indizio e riprovi.</p>
+      <button class="go startQ" style="width:100%">Inizia il quiz</button>
+    </article>
+</template>
+
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -393,6 +463,18 @@ const LESSONS={
   ["Che cos'è la pressione atmosferica?",["Il vento che soffia forte","La spinta del peso dell'aria sulla superficie e sul nostro corpo","Il caldo del Sole","La pioggia che cade"],1,4,"L'aria ha un peso e preme... rileggi la tappa 4."],
   ["Perché non ci accorgiamo della pressione atmosferica?",["Perché l'aria non pesa niente","Perché preme di continuo e in tutte le direzioni","Perché c'è solo di notte","Perché è solo in montagna"],1,4,"Da dove spinge l'aria? Da sopra, da sotto, dai lati..."]
  ]},
+ muove:{t:"L'aria si muove",p:"Libro pag. 34",tpl:"t-muove",setup:setupMuove,Q:[
+  ["Quando l'aria si riscalda, diventa...",["Più pesante","Più leggera","Più colorata"],1,1,"Premi \"Scalda l'aria\": le palline si allargano e salgono!"],
+  ["Dove c'è aria calda, la pressione è...",["Alta","Bassa"],1,1,"L'aria calda è leggera: preme poco."],
+  ["L'aria fredda, più densa e pesante, va...",["Verso l'alto","Verso il basso","Sta ferma"],1,1,"Premi \"Raffredda l'aria\" e guarda dove vanno le palline."],
+  ["Dove c'è aria fredda, la pressione è...",["Alta","Bassa"],0,1,"L'aria fredda è pesante: preme forte."],
+  ["In montagna la pressione dell'aria è...",["Maggiore","Minore","Uguale al mare"],1,2,"Tocca \"Montagna\": quanti blocchi d'aria ci sono sopra?"],
+  ["Perché in montagna la pressione è minore?",["Perché fa freddo","Perché siamo più lontani dalla superficie terrestre e c'è meno aria sopra di noi","Perché ci sono gli alberi","Perché c'è la neve"],1,2,"Più si sale, meno aria c'è a premere."],
+  ["L'aria umida, rispetto a quella secca, è...",["Più leggera e sale","Più pesante e scende"],0,2,"Rileggi la parte sull'umidità nella tappa 2."],
+  ["Come si chiamano gli spostamenti dell'aria calda verso l'alto e dell'aria fredda verso il basso?",["Moti convettivi","Precipitazioni","Correnti marine","Fasce"],0,3,"È la parola difficile della giostra nella tappa 3."],
+  ["Che cosa succede all'aria calda mentre sale?",["Si scalda ancora di più","Si raffredda","Diventa pioggia"],1,3,"Fai girare la giostra e leggi il passo 2."],
+  ["Che cosa sono i venti?",["Spostamenti orizzontali di grandi masse d'aria","Nuvole che corrono","Aria che sale dritta verso il cielo","Gocce d'acqua"],0,3,"Orizzontale vuol dire di lato, come il pavimento."]
+ ]},
  clima:{t:"Clima e ambienti",p:"Libro pag. 30",tpl:"t-clima",setup:setupClima,Q:[
   ["Che cos'è il clima?",["Il tempo che fa oggi","L'insieme degli elementi meteorologici che si ripetono in un luogo per un lungo periodo","La temperatura di casa","Un tipo di vento"],1,1,"Pensa a quanto dura: un giorno o tantissimi anni?"],
   ["Per quanto tempo si osservano gli elementi per capire il clima?",["Un giorno","Una settimana","Molti decenni, secoli o millenni","Un'ora"],2,1,"Ricordi i numeri 10, 100 e 1000 della tappa 1?"],
@@ -406,7 +488,7 @@ const LESSONS={
   ["\"In Norvegia, da secoli, gli inverni sono lunghi e freddi.\" Di che cosa parla questa frase?",["Del clima","Del tempo meteorologico"],0,3,"Da secoli... è un periodo lunghissimo!"]
  ]}
 };
-const SUBS=[["Italiano","#e5483b","I",[]],["Matematica","#2f6fe0","M",[]],["Storia","#b5651d","S",[]],["Geografia","#1f9d8a","G",["clima"]],["Scienze","#3fae5a","S",["aria","atmo"]],["Inglese","#7a4fd6","E",[]],["Tecnologia","#5b6b7d","T",[]],["Arte","#ff8a3d","A",[]]];
+const SUBS=[["Italiano","#e5483b","I",[]],["Matematica","#2f6fe0","M",[]],["Storia","#b5651d","S",[]],["Geografia","#1f9d8a","G",["clima"]],["Scienze","#3fae5a","S",["aria","atmo","muove"]],["Inglese","#7a4fd6","E",[]],["Tecnologia","#5b6b7d","T",[]],["Arte","#ff8a3d","A",[]]];
 
 function getStars(id){try{const o=localStorage.getItem("aria-stelle");if(o&&!localStorage.getItem("stelle-aria")){localStorage.setItem("stelle-aria",o)}return +localStorage.getItem("stelle-"+id)||0}catch(e){return 0}}
 function setStars(id,s){try{localStorage.setItem("stelle-"+id,s)}catch(e){}}
@@ -553,6 +635,31 @@ function setupAtmo(r){
 }
 
 const SORT=[["Oggi a Napoli piove.","t","Parla di oggi: è il tempo!"],["Nel deserto piove pochissimo da migliaia di anni.","c","Migliaia di anni: è il clima!"],["Stamattina c'è la nebbia.","t","Solo stamattina: è il tempo!"],["In Sicilia le estati sono quasi sempre calde e secche.","c","Quasi sempre, ogni anno: è il clima!"],["Domani nevicherà in montagna.","t","Solo domani: è il tempo!"],["Ai Poli fa freddissimo tutto l'anno, da sempre.","c","Da sempre: è il clima!"]];
+function setupMuove(r){
+  const box=r.querySelector(".pbox");
+  const P=Array.from({length:14},()=>[Math.random(),Math.random()]);
+  box.innerHTML=P.map(()=>"<i></i>").join("")+"<b></b>";
+  function heat(h){
+    box.className="pbox "+(h?"hot":"cold");
+    [...box.querySelectorAll("i")].forEach((d,i)=>{const[a,b]=P[i];d.style.left=(h?6+a*88:32+a*36)+"%";d.style.top=(h?8+b*42:62+b*26)+"%"});
+    box.querySelector("b").textContent=h?"Aria calda: leggera, sale. Bassa pressione":"Aria fredda: pesante, scende. Alta pressione";
+  }
+  heat(false);
+  r.querySelector(".hotB").onclick=()=>{heat(true);if(auto)speak("Aria calda: leggera, sale. Bassa pressione.")};
+  r.querySelector(".coldB").onclick=()=>{heat(false);if(auto)speak("Aria fredda: pesante, scende. Alta pressione.")};
+  const A=[["Mare",7,"Al mare hai sopra tantissima aria: pressione alta!"],["Collina",4,"In collina c'è un po' meno aria sopra di te."],["Montagna",2,"In montagna c'è poca aria sopra di te: pressione minore!"]];
+  const alt=r.querySelector(".alt");
+  alt.innerHTML=A.map(([n],i)=>`<div class="col" data-a="${i}"><button>${n}</button><div class="ground" style="height:${10+i*45}px"></div></div>`).join("");
+  alt.querySelectorAll(".col").forEach((c,i)=>{const g=c.querySelector(".ground");for(let j=0;j<A[i][1];j++)g.after(document.createElement("i"))});
+  function setA(k,say){alt.querySelectorAll(".col").forEach((c,i)=>c.classList.toggle("sel",i===k));r.querySelector(".altmsg").textContent=A[k][2];if(say&&auto)speak(A[k][2])}
+  alt.querySelectorAll(".col").forEach((c,i)=>c.querySelector("button").onclick=()=>setA(i,true));
+  setA(0,false);
+  const S=[["#e5483b","1. Il Sole scalda l'aria vicino al suolo: diventa leggera e sale verso l'alto."],["#4ea6ee","2. Salendo si raffredda e prende il posto dell'aria che era più in alto."],["#2457a8","3. L'aria che era in alto, fredda e pesante, scende verso il basso."],["#ffc93c","4. Vicino al suolo l'aria scorre di lato e si riscalda: questo spostamento orizzontale è il vento!"]];
+  let k=0;const dot=r.querySelector(".dot"),cap=r.querySelector(".cap");
+  function step(){dot.style.transform=`rotate(${-90*k}deg)`;const[c,t]=S[k%4];dot.querySelector("circle").setAttribute("fill",c);cap.textContent=t}
+  step();
+  r.querySelector(".spin").onclick=()=>{k++;step();if(auto)speak(S[k%4][1])};
+}
 function setupClima(r){
   r.querySelectorAll(".ingr button").forEach(b=>b.onclick=()=>{b.classList.toggle("open");if(auto&&b.classList.contains("open"))speak(b.textContent)});
   const box=r.querySelector(".sort");
