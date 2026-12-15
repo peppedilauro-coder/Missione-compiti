@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Missione Compiti</title>
-<meta name="claude:search" content="Web app per bambini di quarta elementare che spiega gli argomenti del libro di scuola a tappe divertenti, con la voce di una mascotte gufo, e chiude ogni lezione con un quiz a stelline. Lezioni di Scienze: l'aria e l'atmosfera, con la griglia dei 100 quadretti, l'esperimento del bicchiere, l'ascensore tra le fasce e il palloncino della pressione. Simile a un quaderno interattivo o a un'app educativa.">
+<meta name="claude:search" content="Web app per bambini di quarta elementare che spiega gli argomenti del libro di scuola a tappe divertenti, con la voce di una mascotte gufo, e chiude ogni lezione con un quiz a stelline. Lezioni di Scienze sull'aria e l'atmosfera e di Geografia sul clima, con la griglia dei 100 quadretti, l'esperimento del bicchiere, l'ascensore tra le fasce e il palloncino della pressione. Simile a un quaderno interattivo o a un'app educativa.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="favicon.png">
@@ -131,6 +131,22 @@ ol{padding-left:22px;margin:6px 0}
 .mnemo{display:flex;flex-wrap:wrap;gap:6px;font-weight:800}
 .mnemo span{background:var(--line);border-radius:10px;padding:4px 10px}
 .mnemo span::first-letter{color:var(--coral);font-size:1.2em}
+.ingr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.ingr button{background:var(--bg);border:3px solid var(--line);color:var(--ink);text-align:left;min-height:118px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;font-size:17px}
+.ingr button svg{width:40px;height:40px}
+.ingr button small{display:none;font-weight:700;font-size:15px;line-height:1.35;color:var(--soft)}
+.ingr button.open{border-color:var(--sky)}.ingr button.open small{display:block}
+.scale{display:grid;gap:8px;margin:12px 0}
+.scale div{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:8px 12px;font-weight:700}
+.scale strong{font:800 24px/1 "Baloo 2",sans-serif;color:var(--coral);min-width:64px}
+.sort{display:grid;gap:10px;margin-top:12px}
+.sort .it{background:var(--bg);border-radius:16px;padding:12px;border:3px solid var(--line)}
+.sort .it p{margin:0 0 8px;font-weight:700}
+.sort .it div{display:flex;gap:8px}.sort .it button{flex:1;min-height:44px;background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.sort .it.ok{border-color:var(--ok)}.sort .it.no{border-color:var(--coral)}
+.sort .it small{display:block;margin-top:6px;font-weight:700}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.vs div{border-radius:16px;padding:12px;color:#fff}.vs h4{margin:0 0 4px;font:800 24px/1 "Baloo 2",sans-serif}
 .press svg{width:100%;max-width:300px;display:block;margin:0 auto}
 .balloon{transition:r .35s cubic-bezier(.3,1.6,.6,1)}
 </style>
@@ -293,6 +309,57 @@ ol{padding-left:22px;margin:6px 0}
     </article>
 </template>
 
+<template id="t-clima">
+    <article class="card">
+      <span class="tag">Tappa 1</span>
+      <h3>Che cos'è il clima?</h3>
+      <div class="say">
+      <p>Il <b>clima</b> è l'insieme degli elementi meteorologici che si ripetono in un luogo con <b>regolarità</b>, cioè quasi sempre allo stesso modo, e per un <b>lungo periodo</b>.</p>
+      <p>Quanto lungo? Tantissimo: molti <b>decenni</b>, <b>secoli</b> o addirittura <b>millenni</b>!</p>
+      </div>
+      <div class="scale">
+        <div><strong>10</strong> anni = un decennio. Tu ne hai quasi uno!</div>
+        <div><strong>100</strong> anni = un secolo. Più degli anni di un nonno!</div>
+        <div><strong>1000</strong> anni = un millennio. Al tempo dei castelli!</div>
+      </div>
+      <div class="box">Per esempio: in Norvegia, il paese della foto del libro, da secoli gli inverni sono lunghi, freddi e con tanta neve. Questo è il suo <b>clima</b>.</div>
+    </article>
+    <article class="card">
+      <span class="tag">Tappa 2</span>
+      <h3>I 4 ingredienti del clima</h3>
+      <div class="say">
+      <p>Per descrivere il clima di un luogo si guardano 4 elementi, come gli ingredienti di una ricetta: la <b>temperatura</b>, le <b>precipitazioni</b>, l'<b>umidità</b> e i <b>venti</b>. Tocca ogni ingrediente per scoprire che cos'è!</p>
+      </div>
+      <div class="ingr">
+        <button><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="16" y="4" width="8" height="24" rx="4" fill="#cfe3f5"/><rect x="18" y="12" width="4" height="16" fill="#e5483b"/><circle cx="20" cy="31" r="6" fill="#e5483b"/></svg>1. Temperatura<small>La quantità di calore presente nell'aria. Fa caldo o fa freddo?</small></button>
+        <button><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="15" rx="14" ry="8" fill="#9fb3c8"/><path d="M12 26l-2 6M20 26l-2 6M28 26l-2 6" stroke="#2f8fe8" stroke-width="3" stroke-linecap="round"/></svg>2. Precipitazioni<small>L'acqua che cade dal cielo: pioggia, neve e grandine.</small></button>
+        <button><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c7 10 11 16 11 22a11 11 0 0 1-22 0c0-6 4-12 11-22z" fill="#4ea6ee"/><circle cx="15" cy="26" r="3" fill="#fff" opacity=".7"/></svg>3. Umidità<small>La quantità di vapore acqueo presente nell'aria. Quando è tanta, l'aria sembra "appiccicosa"!</small></button>
+        <button><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 14h22a5 5 0 1 0-5-5M4 22h30a5 5 0 1 1-5 5M4 30h14" stroke="#1f9d8a" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>4. Venti<small>Masse d'aria calda o fredda che si spostano da una zona a un'altra.</small></button>
+      </div>
+    </article>
+    <article class="card">
+      <span class="tag">Tappa 3</span>
+      <h3>Clima o tempo? Attenzione!</h3>
+      <div class="say">
+      <p>Le parole <b>clima</b> e <b>tempo</b> non vogliono dire la stessa cosa!</p>
+      <p>Quando dici "oggi nevica" o "domani ci sarà il sole", parli del <b>tempo meteorologico</b>: com'è l'aria in un luogo per un <b>breve periodo</b>, per esempio un giorno.</p>
+      <p>Il <b>clima</b>, invece, è come è di solito un luogo, per tantissimi anni.</p>
+      </div>
+      <div class="vs">
+        <div style="background:#2f8fe8"><h4>Tempo</h4>È come il tuo umore di oggi: cambia in fretta.</div>
+        <div style="background:#1f9d8a"><h4>Clima</h4>È come il tuo carattere: resta uguale per tanto tempo.</div>
+      </div>
+      <p><strong>Gioco:</strong> queste frasi parlano di tempo o di clima?</p>
+      <div class="sort"></div>
+    </article>
+    <article class="card">
+      <span class="tag">Traguardo</span>
+      <h3>Pronto per la sfida?</h3>
+      <p>Hai scoperto i segreti del clima! Adesso Gufo Lino ti fa qualche domanda. Se sbagli niente paura: ti do un indizio e riprovi.</p>
+      <button class="go startQ" style="width:100%">Inizia il quiz</button>
+    </article>
+</template>
+
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -325,9 +392,21 @@ const LESSONS={
   ["Qual è l'ordine giusto delle fasce, dal basso verso l'alto?",["Troposfera, stratosfera, mesosfera, termosfera, esosfera","Esosfera, termosfera, mesosfera, stratosfera, troposfera","Stratosfera, troposfera, termosfera, mesosfera, esosfera"],0,3,"Ricorda la frase: Tanti Saltimbanchi Mangiano Torte Enormi."],
   ["Che cos'è la pressione atmosferica?",["Il vento che soffia forte","La spinta del peso dell'aria sulla superficie e sul nostro corpo","Il caldo del Sole","La pioggia che cade"],1,4,"L'aria ha un peso e preme... rileggi la tappa 4."],
   ["Perché non ci accorgiamo della pressione atmosferica?",["Perché l'aria non pesa niente","Perché preme di continuo e in tutte le direzioni","Perché c'è solo di notte","Perché è solo in montagna"],1,4,"Da dove spinge l'aria? Da sopra, da sotto, dai lati..."]
+ ]},
+ clima:{t:"Clima e ambienti",p:"Libro pag. 30",tpl:"t-clima",setup:setupClima,Q:[
+  ["Che cos'è il clima?",["Il tempo che fa oggi","L'insieme degli elementi meteorologici che si ripetono in un luogo per un lungo periodo","La temperatura di casa","Un tipo di vento"],1,1,"Pensa a quanto dura: un giorno o tantissimi anni?"],
+  ["Per quanto tempo si osservano gli elementi per capire il clima?",["Un giorno","Una settimana","Molti decenni, secoli o millenni","Un'ora"],2,1,"Ricordi i numeri 10, 100 e 1000 della tappa 1?"],
+  ["Quanti anni ci sono in un secolo?",["10","100","1000"],1,1,"Decennio 10, secolo..., millennio 1000."],
+  ["Quale di questi NON è un elemento del clima?",["La temperatura","Le precipitazioni","I venti","Il traffico"],3,2,"I 4 ingredienti sono temperatura, precipitazioni, umidità e venti."],
+  ["Che cos'è la temperatura?",["La quantità di calore presente nell'aria","La quantità di pioggia","La velocità del vento","Il colore del cielo"],0,2,"Tocca il termometro nella tappa 2."],
+  ["Pioggia, neve e grandine sono...",["Venti","Precipitazioni","Umidità","Temperature"],1,2,"È l'acqua che cade dal cielo: tocca la nuvola nella tappa 2."],
+  ["Che cos'è l'umidità?",["La quantità di vapore acqueo presente nell'aria","La quantità di neve per terra","Il caldo del Sole","Il vento freddo"],0,2,"Tocca la goccia nella tappa 2."],
+  ["Che cosa sono i venti?",["Nuvole molto grandi","Masse d'aria calda o fredda che si spostano","Gocce di pioggia","Raggi del Sole"],1,2,"Tocca le righe del vento nella tappa 2."],
+  ["\"Domani a Napoli ci sarà il sole.\" Di che cosa parla questa frase?",["Del clima","Del tempo meteorologico"],1,3,"Parla di un solo giorno: breve periodo o lungo periodo?"],
+  ["\"In Norvegia, da secoli, gli inverni sono lunghi e freddi.\" Di che cosa parla questa frase?",["Del clima","Del tempo meteorologico"],0,3,"Da secoli... è un periodo lunghissimo!"]
  ]}
 };
-const SUBS=[["Italiano","#e5483b","I",[]],["Matematica","#2f6fe0","M",[]],["Storia","#b5651d","S",[]],["Geografia","#1f9d8a","G",[]],["Scienze","#3fae5a","S",["aria","atmo"]],["Inglese","#7a4fd6","E",[]],["Tecnologia","#5b6b7d","T",[]],["Arte","#ff8a3d","A",[]]];
+const SUBS=[["Italiano","#e5483b","I",[]],["Matematica","#2f6fe0","M",[]],["Storia","#b5651d","S",[]],["Geografia","#1f9d8a","G",["clima"]],["Scienze","#3fae5a","S",["aria","atmo"]],["Inglese","#7a4fd6","E",[]],["Tecnologia","#5b6b7d","T",[]],["Arte","#ff8a3d","A",[]]];
 
 function getStars(id){try{const o=localStorage.getItem("aria-stelle");if(o&&!localStorage.getItem("stelle-aria")){localStorage.setItem("stelle-aria",o)}return +localStorage.getItem("stelle-"+id)||0}catch(e){return 0}}
 function setStars(id,s){try{localStorage.setItem("stelle-"+id,s)}catch(e){}}
@@ -473,8 +552,16 @@ function setupAtmo(r){
   };
 }
 
+const SORT=[["Oggi a Napoli piove.","t","Parla di oggi: è il tempo!"],["Nel deserto piove pochissimo da migliaia di anni.","c","Migliaia di anni: è il clima!"],["Stamattina c'è la nebbia.","t","Solo stamattina: è il tempo!"],["In Sicilia le estati sono quasi sempre calde e secche.","c","Quasi sempre, ogni anno: è il clima!"],["Domani nevicherà in montagna.","t","Solo domani: è il tempo!"],["Ai Poli fa freddissimo tutto l'anno, da sempre.","c","Da sempre: è il clima!"]];
+function setupClima(r){
+  r.querySelectorAll(".ingr button").forEach(b=>b.onclick=()=>{b.classList.toggle("open");if(auto&&b.classList.contains("open"))speak(b.textContent)});
+  const box=r.querySelector(".sort");
+  box.innerHTML=SORT.map((_,i)=>`<div class="it" data-i="${i}"><p></p><div><button data-a="t">Tempo</button><button data-a="c">Clima</button></div><small></small></div>`).join("");
+  box.querySelectorAll(".it").forEach(it=>{const[q,a,why]=SORT[+it.dataset.i];it.querySelector("p").textContent=q;
+    it.querySelectorAll("button").forEach(b=>b.onclick=()=>{const ok=b.dataset.a===a;it.className="it "+(ok?"ok":"no");const m=ok?"Giusto! "+why:"Riprova! Pensa: dura poco o tantissimo?";it.querySelector("small").textContent=m;if(auto)speak(m)})});
+}
 /* ---------- quiz ---------- */
-const PRAISE=["Grande!","Esatto, bravissimo!","Perfetto!","Sei un vero scienziato!","Giusto!"];
+const PRAISE=["Grande!","Esatto, bravissimo!","Perfetto!","Sei un vero campione!","Giusto!"];
 let qi=0,score=0,miss=false;
 function Qs(){return LESSONS[curL].Q}
 function startQuiz(){qi=0;score=0;show("quiz");$("#qbar").innerHTML=Qs().map(()=>"<i></i>").join("");drawQ()}
